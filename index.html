@@ -940,11 +940,18 @@ const defaultPrerequisites = {
 
 function getPrerequisites(treeIndex, talentIndex) {
 
-    // Schizo Cosmogenesis requires maxed Surrealism.
-    // Its existing Mythopoesis prerequisite is retained.
+    if (treeIndex === 4) {
 
-    if (treeIndex === 4 && talentIndex === 9) {
-        return [4, 6];
+        // Surrealism requires 5/5 Mythopoesis.
+        if (talentIndex === 6) {
+            return [4];
+        }
+
+        // Cosmogenesis requires 5/5 Surrealism
+        // and 5/5 Mythopoesis.
+        if (talentIndex === 9) {
+            return [4, 6];
+        }
     }
 
     return defaultPrerequisites[talentIndex] || [];
